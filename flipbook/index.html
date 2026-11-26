@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F0E8">
+  <title>Suryamuralidhar A L — Digital Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dearhive/dearflip-jquery-flipbook@1.7.3/dflip/css/dflip.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dearhive/dearflip-jquery-flipbook@1.7.3/dflip/css/themify-icons.min.css">
+  <link rel="stylesheet" href="./flipbook.css">
+  <script src="../js/config.js"></script>
+  <script src="../js/theme-switcher.js"></script>
+  <script>window.dFlipLocation='https://cdn.jsdelivr.net/npm/@dearhive/dearflip-jquery-flipbook@1.7.3/dflip/';</script>
+</head>
+<body class="flipbook-page">
+  <nav id="site-nav" aria-label="Main navigation">
+    <a class="brand-home" href="../index.html#top" aria-label="Return to portfolio landing page">SM</a>
+    <div class="site-nav-links">
+      <a class="flipbook-home-link" href="../index.html#top">← Back to Home</a>
+      <select class="theme-select" id="themeSelect" aria-label="Choose website colour theme" title="Choose colour theme"></select>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#story">Journey</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#renders">Renders</a>
+      <a href="../index.html#work">Portfolio</a>
+      <a href="../index.html#hobbies">Hobbies</a>
+      <a href="../index.html#certs">Certifications</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="reader-stage" aria-label="Interactive portfolio book">
+    <div id="book-loading" class="loading-card"><span class="loader"></span><strong>Preparing your portfolio</strong></div>
+    <div class="book-frame"><div class="_df_book" id="portfolio_book"></div></div>
+    <div id="load-error" class="error-card" hidden>
+      <strong>Unable to start the 3D flipbook</strong>
+      <p id="error-message">Check your internet connection and reload.</p>
+      <button type="button" onclick="location.reload()">Retry</button>
+    </div>
+  </main>
+
+  <div class="orientation-overlay" id="orientation-overlay" role="dialog" aria-modal="true" aria-labelledby="rotate-title">
+    <div class="orientation-card">
+      <div class="rotate-icon">↻</div><p class="eyebrow">A BETTER READING EXPERIENCE</p>
+      <h2 id="rotate-title">Please rotate your phone</h2>
+      <p>This portfolio is designed as a landscape book. Turn your phone sideways for sharper, full-width architectural spreads and a more natural reading experience.</p>
+      <button id="continue-portrait" type="button">Continue anyway</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@dearhive/dearflip-jquery-flipbook@1.7.3/dflip/js/libs/jquery.min.js"></script>
+  <script>
+    // DearFlip Lite's documented maximum PDF texture size is 2048px.
+    // The previous PDF was downsampled to 1020x1320 page images. V2.5 uses
+    // the original vector/high-resolution PDF and renders it at the full
+    // supported texture size for much sharper phone reading.
+    var option_portfolio_book = {
+      source: (window.SURYA_CONFIG && window.SURYA_CONFIG.flipbook && window.SURYA_CONFIG.flipbook.pdfPath) || './assets/Portfolio.pdf',
+      webgl: window.SURYA_CONFIG?.flipbook?.webgl ?? true,
+      webglShadow: window.SURYA_CONFIG?.flipbook?.webglShadow ?? false,
+      soundEnable: window.SURYA_CONFIG?.flipbook?.soundEnable ?? false,
+      height: '100%',
+      pageMode: 2,
+      singlePageMode: 2,
+      direction: 1,
+      hard: 'cover',
+      duration: 620,
+      backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#F3F0E8',
+      forceFit: true,
+      transparent: false,
+      autoEnableOutline: false,
+      autoEnableThumbnail: false,
+      showDownloadControl: false,
+      showSearchControl: true,
+      showPrintControl: false,
+      allControls: 'altPrev,pageNumber,altNext,zoomIn,zoomOut,fullScreen,more,sound',
+      moreControls: 'sound',
+      controlsPosition: 2,
+      scrollWheel: false,
+      maxTextureSize: window.SURYA_CONFIG?.flipbook?.maxTextureSize || 2048,
+      minTextureSize: window.SURYA_CONFIG?.flipbook?.minTextureSize || 1024,
+      rangeChunkSize: window.SURYA_CONFIG?.flipbook?.rangeChunkSize || 1048576,
+      pdfRenderQuality: window.SURYA_CONFIG?.flipbook?.pdfRenderQuality || 0.90,
+      pixelRatio: Math.min(window.devicePixelRatio || 1, (window.SURYA_CONFIG?.flipbook?.pixelRatioCap || 1.5)),
+      zoomRatio: 2,
+      stiffness: 2,
+      spotLightIntensity: 0.24,
+      ambientLightColor: '#F3F0E8',
+      ambientLightIntensity: 0.84,
+      shadowOpacity: 0.22,
+      paddingTop: 8,
+      paddingBottom: 8,
+      paddingLeft: 8,
+      paddingRight: 8,
+      onReady: function () {
+        var splash = document.getElementById('book-loading');
+        if (splash) splash.classList.add('is-gone');
+        var err = document.getElementById('load-error');
+        if (err) err.hidden = true;
+      }
+    };
+
+    window.addEventListener('surya-theme-change', function(e) {
+      var color = e.detail && e.detail.bg ? e.detail.bg : '#F3F0E8';
+      if (window.option_portfolio_book) window.option_portfolio_book.backgroundColor = color;
+      document.querySelectorAll('.df-container,.df-viewer-container').forEach(function(el){el.style.backgroundColor=color;});
+    });
+
+    // Never zoom the book when the user scrolls the page/viewer.
+    document.addEventListener('wheel', function(e) {
+      if (e.target.closest('#portfolio_book, .df-container, .df-viewer-container')) e.preventDefault();
+    }, {passive:false});
+
+    window.addEventListener('load', function () {
+      var splash = document.getElementById('book-loading');
+      var error = document.getElementById('load-error');
+      var started = false;
+      function checkViewer() {
+        var ready = !!document.querySelector('#portfolio_book .df-container, #portfolio_book canvas, .df-container canvas, .df-book-stage');
+        if (ready) {
+          started = true;
+          if (splash) splash.classList.add('is-gone');
+          if (error) error.hidden = true;
+        }
+      }
+      if (!(window.jQuery && window.jQuery.fn && window.jQuery.fn.flipBook)) {
+        if (splash) splash.hidden = true;
+        if (error) {
+          error.hidden = false;
+          document.getElementById('error-message').textContent = 'DearFlip could not load. Check your internet connection and reload.';
+        }
+        return;
+      }
+      checkViewer();
+      var observer = new MutationObserver(checkViewer);
+      observer.observe(document.body, {childList:true,subtree:true});
+      setTimeout(function(){ checkViewer(); }, 250);
+    });
+
+    (function(){
+      var overlay=document.getElementById('orientation-overlay'), dismissed=false;
+      function update(){
+        var portrait=matchMedia('(max-width: 760px) and (orientation: portrait)').matches;
+        overlay.classList.toggle('visible',portrait&&!dismissed);
+      }
+      document.getElementById('continue-portrait').addEventListener('click',function(){dismissed=true;overlay.classList.remove('visible');});
+      window.addEventListener('orientationchange',function(){dismissed=false;update();});
+      window.addEventListener('resize',update); update();
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@dearhive/dearflip-jquery-flipbook@1.7.3/dflip/js/dflip.min.js"></script>
+</body>
+</html>
